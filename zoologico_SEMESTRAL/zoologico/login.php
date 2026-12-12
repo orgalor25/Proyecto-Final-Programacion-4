@@ -1,7 +1,6 @@
 <?php
 require 'config/conexion.php';
 
-// Si ya inició sesión, va directo al inicio
 if (isset($_SESSION['usuario'])) {
     header("Location: inicio.php");
     exit;
@@ -24,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['nombre']  = $filas[0]['nombre'];
         $_SESSION['rol']     = $filas[0]['rol'];
 
-        // Cookie "Recordar usuario": dura 30 días. Si no se marca, se borra.
+        // Cookie "Recordar usuario"
         if (isset($_POST['recordar'])) {
             setcookie('recordar_usuario', $filas[0]['usuario'], time() + 60 * 60 * 24 * 30, '/');
         } else {
