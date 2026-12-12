@@ -4,7 +4,7 @@ session_start();
 $idioma = $_GET['lang'] ?? 'es';
 if (in_array($idioma, ['es', 'en'])) {
     $_SESSION['idioma'] = $idioma;
-    // Cookie que recuerda el idioma elegido durante 1 año
+    // Cookie que recuerda el idioma elegido
     setcookie('idioma', $idioma, time() + 60 * 60 * 24 * 365, '/');
 }
 // Solo se regresa a una página de este mismo sitio
