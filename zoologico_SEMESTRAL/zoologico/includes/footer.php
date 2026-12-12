@@ -19,7 +19,7 @@
                 </div>
             </div>
 
-            <!-- Accesos rápidos -->
+            <!-- Quick Access -->
             <div class="aside-bloque">
                 <h3><?= t('accesos_rapidos') ?></h3>
                 <ul class="aside-enlaces">
@@ -42,13 +42,12 @@
 </div>
 
 <script>
-// Pide confirmación antes de enviar cualquier formulario de eliminación
+// Pide confirmacion antes de enviar cualquier formulario de eliminacion
 document.querySelectorAll('form[data-confirmar]').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
         if (!confirm(f.dataset.confirmar)) ev.preventDefault();
     });
 });
-// Filtro rápido de tablas
 document.querySelectorAll('[data-filtro]').forEach(function (input) {
     var tabla = document.getElementById(input.dataset.filtro);
     input.addEventListener('input', function () {
