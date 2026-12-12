@@ -2,7 +2,7 @@
 require 'config/conexion.php';
 requerir_login();
 
-// Solo el administrador puede entrar a esta sección
+// Solo el administrador puede entrar aqui
 if (!es_admin()) {
     flash('error', t('acceso_denegado'));
     header("Location: inicio.php");
