@@ -5,8 +5,7 @@ requerir_login();
 $errores = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // El usuario (llave primaria) se toma de la sesión, nunca del formulario,
-    // por lo que no puede modificarse.
+    // El usuario (llave primaria) se toma de la sesión
     if (($_POST['accion'] ?? '') === 'datos') {
         $nombre   = trim($_POST['nombre'] ?? '');
         $apellido = trim($_POST['apellido'] ?? '');
