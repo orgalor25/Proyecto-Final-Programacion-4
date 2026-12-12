@@ -1,6 +1,5 @@
 <?php
 // Encabezado común: barra superior, header con menú (nav) y banner de la página.
-// Antes de incluirlo, cada página define $pagina_actual y $titulo_pagina.
 $menu = [
     'inicio'       => ['inicio.php',       t('menu_inicio')],
     'animales'     => ['animales.php',     t('menu_animales')],
@@ -9,7 +8,7 @@ $menu = [
     'alimentacion' => ['alimentacion.php', t('menu_alimentacion')],
     'perfil'       => ['perfil.php',       t('menu_perfil')],
 ];
-// Menú adicional solo para el administrador
+// Menú adicional para el administrador
 if (es_admin()) {
     $menu['admin'] = ['admin_usuarios.php', t('menu_admin')];
 }
@@ -51,8 +50,7 @@ if (es_admin()) {
         </nav>
     </header>
 
-    <!-- Banner con el título de la página.
-         Usa la foto img/banner_<sección>.jpg; si no existe, usa img/banner.jpg -->
+    <!-- Banner con el título de la página. -->
     <div class="banner" style="background-image:
         linear-gradient(90deg, rgba(20, 83, 45, 0.92) 0%, rgba(20, 83, 45, 0.55) 45%, rgba(20, 83, 45, 0.1) 100%),
         url('img/banner_<?= $pagina_actual ?>.jpg'), url('img/banner.jpg'),
