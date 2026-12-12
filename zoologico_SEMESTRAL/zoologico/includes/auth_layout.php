@@ -1,6 +1,5 @@
 <?php
 // Plantilla para las páginas públicas (login y registro).
-// Recibe $titulo_pagina y $contenido_formulario (función que imprime el formulario).
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($_SESSION['idioma']) ?>">
