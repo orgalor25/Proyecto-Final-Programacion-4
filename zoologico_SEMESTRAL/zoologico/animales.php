@@ -2,7 +2,7 @@
 require 'config/conexion.php';
 requerir_login();
 
-// ---------- Acciones (guardar / eliminar) ----------
+// (guardar / eliminar)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (($_POST['accion'] ?? '') === 'eliminar') {
         sp_ejecutar($con, "CALL sp_eliminar_animal(?)", "i", [(int)$_POST['id']]);
@@ -26,7 +26,6 @@ $animales   = sp_consultar($con, "CALL sp_listar_animales()");
 $habitats   = sp_consultar($con, "CALL sp_listar_habitats()");
 $cuidadores = sp_consultar($con, "CALL sp_listar_cuidadores()");
 
-// ¿Se está creando o editando un registro?
 $editando = null;
 if (isset($_GET['editar'])) {
     foreach ($animales as $a) {
